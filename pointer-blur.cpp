@@ -234,6 +234,15 @@ static void hkRenderSoftwareCursorsFor(void* self, Render::CRenderContext& ctx, 
         g_haveDamage = false;
     }
 
+    // This hook runs once per monitor. Only the monitor the pointer is on owns
+    // the trail and the hide state; other monitors just draw their normal
+    // (empty) cursor pass.
+    const CBox monitorLogical{pMonitor->m_position, pMonitor->m_size};
+    if (!monitorLogical.containsPoint(pos)) {
+        original(self, ctx, pMonitor, now, damage, overridePos, screencopy, forceRender);
+        return;
+    }
+
     sample(pos, now);
 
     const double speed     = currentSpeed(now);
@@ -251,13 +260,7 @@ static void hkRenderSoftwareCursorsFor(void* self, Render::CRenderContext& ctx, 
     }
 
     CBox unionBox;
-    bool drew = false;
-
-    // Only draw on the monitor the pointer is actually on.
-    const CBox monitorLogical{pMonitor->m_position, pMonitor->m_size};
-    if (monitorLogical.containsPoint(pos)) {
-        drew = drawTrail(ctx, pMonitor, now, unionBox);
-    }
+    const bool drew = drawTrail(ctx, pMonitor, now, unionBox);
 
     if (drew) {
         g_damageBox  = unionBox;
