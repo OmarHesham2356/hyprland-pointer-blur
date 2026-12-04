@@ -1,0 +1,11 @@
+[repository]
+name = "hyprland-pointer-blur"
+authors = ["OmarHesham2356"]
+commit_pins = []
+
+[pointer-blur]
+description = "Afterimage motion blur for the Hyprland cursor"
+authors = ["OmarHesham2356"]
+output = "pointer-blur.so"
+build = ["make all"]
+since_hyprland = 8015
