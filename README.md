@@ -42,11 +42,19 @@ Hyprland upgrade. Other 0.57.x releases will probably work but are untested.
 hyprpm update
 hyprpm add https://github.com/OmarHesham2356/hyprland-pointer-blur
 hyprpm enable pointer-blur
+hyprpm reload -n
 ```
 
 `hyprpm update` downloads/installs the headers for your running Hyprland the
-first time. If you use a distro package, you can also install the matching
-`hyprland-devel` package.
+first time (it will ask for sudo). If you use a distro package, you can also
+install the matching `hyprland-devel` package.
+
+To load enabled plugins automatically at login, add this to your Hyprland
+config:
+
+```ini
+exec-once = hyprpm reload -n
+```
 
 ## Build manually
 
